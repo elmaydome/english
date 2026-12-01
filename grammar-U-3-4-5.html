@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grammar Units 3 and 4</title>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fredoka:wght@500;700&display=swap">
+<style>
+/* Layout: sticky unit tabs, then rule cards with a big colored formula strip, then self-check questions with reveal buttons */
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --fg:#17233a; --muted:#5b6b86; --line:#dbe3ef;
+  --u3:#1769e0; --u3-soft:#e3eeff; --u3-ink:#0e4bab;
+  --u4:#e8590c; --u4-soft:#ffeadb; --u4-ink:#a63e05;
+  --u5:#0b8a63; --u5-soft:#d9f4ea; --u5-ink:#075f44; --on:#ffffff;
+  --good:#1b8a4b; --good-soft:#dff5e8; --bad:#c92a2a; --bad-soft:#fde3e3;
+  --hl:#fff1a8; --hl-ink:#5b4300;
+  --fa:"Cairo",system-ui,sans-serif; --fe:"Fredoka","Cairo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1626; --card:#18223a; --fg:#eaf0fc; --muted:#a2b0cb; --line:#2b3857;
+  --u3:#6aa5ff; --u3-soft:#16294d; --u3-ink:#a9ccff;
+  --u4:#ff9a5c; --u4-soft:#40230f; --u4-ink:#ffc49d;
+  --u5:#4fd3a2; --u5-soft:#113a2d; --u5-ink:#a6ecd2; --on:#0f1626;
+  --good:#5fd68d; --good-soft:#12301f; --bad:#ff8383; --bad-soft:#3a1717;
+  --hl:#5a4a00; --hl-ink:#ffe680; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1626; --card:#18223a; --fg:#eaf0fc; --muted:#a2b0cb; --line:#2b3857;
+  --u3:#6aa5ff; --u3-soft:#16294d; --u3-ink:#a9ccff;
+  --u4:#ff9a5c; --u4-soft:#40230f; --u4-ink:#ffc49d;
+  --u5:#4fd3a2; --u5-soft:#113a2d; --u5-ink:#a6ecd2; --on:#0f1626;
+  --good:#5fd68d; --good-soft:#12301f; --bad:#ff8383; --bad-soft:#3a1717;
+  --hl:#5a4a00; --hl-ink:#ffe680; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--fa);font-size:18px;line-height:1.8;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+.wrap{max-width:860px;margin-inline:auto}
+.en{font-family:var(--fe);direction:ltr;unicode-bidi:isolate;display:inline-block}
+p{margin:.4rem 0}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+
+.hero{padding:2.2rem 0 1.4rem}
+.hero small{display:inline-block;background:var(--hl);color:var(--hl-ink);padding:.1rem .8rem;border-radius:99px;font-weight:600;font-size:.85rem}
+.hero h1{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800;margin-top:.7rem}
+.hero p{color:var(--muted);max-width:34em}
+
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;gap:.6rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.tabs a{flex:1;text-align:center;text-decoration:none;font-weight:800;padding:.35rem .3rem;border-radius:12px;color:var(--on);line-height:1.4;min-width:0}
+.tabs a small{display:block;font-weight:600;font-size:.72rem;opacity:.95}
+.tabs a.t3{background:var(--u3)} .tabs a.t4{background:var(--u4)} .tabs a.t5{background:var(--u5)}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+
+.unit{margin-top:2rem}
+.unit-head{border-radius:20px;padding:1.2rem 1.4rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center;justify-content:space-between}
+.u3 .unit-head{background:var(--u3-soft);color:var(--u3-ink)} .u4 .unit-head{background:var(--u4-soft);color:var(--u4-ink)} .u5 .unit-head{background:var(--u5-soft);color:var(--u5-ink)}
+.unit-head h2{font-size:1.7rem;font-weight:800}
+.unit-head .en{font-size:1.15rem;font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;margin-top:1.1rem}
+.card h3{font-size:1.25rem;font-weight:800;margin-bottom:.4rem}
+.u3 .card h3{color:var(--u3)} .u4 .card h3{color:var(--u4)} .u5 .card h3{color:var(--u5)}
+.say{background:var(--hl);color:var(--hl-ink);border-radius:12px;padding:.5rem .9rem;margin:.7rem 0;font-weight:600}
+
+.formula{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:center;margin:.8rem 0;direction:ltr;font-family:var(--fe);font-size:1.15rem}
+.chip{padding:.2rem .85rem;border-radius:10px;font-weight:700;background:var(--line);color:var(--fg)}
+.chip.k{color:var(--on)} .u3 .chip.k{background:var(--u3)} .u4 .chip.k{background:var(--u4)} .u5 .chip.k{background:var(--u5)}
+.plus{color:var(--muted);font-weight:700}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem;margin-top:.6rem}
+.grid2>*{min-width:0}
+.box{border:2px solid var(--line);border-radius:14px;padding:.8rem 1rem}
+.u3 .box{border-color:var(--u3-soft)} .u4 .box{border-color:var(--u4-soft)} .u5 .box{border-color:var(--u5-soft)}
+.box h4{margin:0 0 .3rem;font-size:1rem}
+
+.ex{direction:ltr;text-align:left;font-family:var(--fe);font-size:1.12rem;line-height:1.7;margin:.25rem 0}
+.ex b{padding:0 .25rem;border-radius:6px;background:var(--hl);color:var(--hl-ink);font-weight:700}
+.ex s{color:var(--bad);text-decoration-thickness:2px}
+.ok{color:var(--good);font-weight:800} .no{color:var(--bad);font-weight:800}
+
+.tbl{overflow-x:auto;margin-top:.6rem}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{border:1px solid var(--line);padding:.35rem .8rem;text-align:center}
+th{background:var(--line)}
+td.en{display:table-cell}
+
+.bad{background:var(--bad-soft);border-radius:12px;padding:.6rem 1rem;margin-top:.8rem}
+.bad .ex{color:var(--bad)}
+.warn-title{font-weight:800;color:var(--bad)}
+
+.q{border-top:1px dashed var(--line);padding:.7rem 0}
+.q:first-of-type{border-top:0}
+.q .ex{margin:0}
+.opts{direction:ltr;display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);padding:.1rem .9rem}
+button.opt{font-family:var(--fe)}
+button.opt.right{background:var(--good-soft);border-color:var(--good)}
+button.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.fb{font-weight:800;min-height:1.6em}
+.reveal{background:var(--card);margin-top:.3rem}
+.ans{display:none;margin-top:.4rem;color:var(--good);font-weight:800}
+.ans.show{display:block}
+
+.summary{margin-top:2.2rem;border-radius:20px;padding:1.2rem 1.4rem;background:var(--card);border:2px solid var(--line)}
+.summary h2{font-size:1.4rem;font-weight:800;margin-bottom:.5rem}
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.9rem}
+.sum-grid>div{min-width:0;background:var(--bg);border-radius:14px;padding:.8rem 1rem}
+footer{margin-top:1.6rem;color:var(--muted);font-size:.85rem;text-align:center}
+@media (prefers-reduced-motion:no-preference){button{transition:background .15s}}
+
+.off{display:none!important}
+/* greeting + gate */
+.me{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.6rem 1rem;margin-bottom:.4rem}
+.me .hello{font-weight:800;flex:1;min-width:10rem}
+.me .score{font-weight:800;background:var(--hl);color:var(--hl-ink);border-radius:99px;padding:0 .9rem}
+.me button{padding:0 .8rem;font-size:.9rem}
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:1rem;background:rgba(10,20,40,.72)}
+.gate .panel{background:var(--card);color:var(--fg);border-radius:22px;padding:1.6rem 1.4rem;width:min(26rem,100%);text-align:center;border:3px solid var(--u3)}
+.gate h2{font-size:1.6rem;font-weight:800}
+.gate p{color:var(--muted)}
+.gate input{font:inherit;font-size:1.2rem;width:100%;text-align:center;padding:.5rem .8rem;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--fg);margin:.8rem 0}
+.gate input:focus-visible{outline:3px solid var(--u3);outline-offset:1px}
+.gate .go{width:100%;background:var(--u3);color:var(--on);border-color:var(--u3);font-weight:800;font-size:1.15rem;padding:.3rem 1rem}
+.gate .skip{border:0;background:none;color:var(--muted);text-decoration:underline;margin-top:.6rem;font-size:.9rem}
+
+/* quiz */
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem}
+.qscore{font-weight:800;background:var(--hl);color:var(--hl-ink);border-radius:99px;padding:0 .9rem;font-size:.95rem}
+.qin{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0;direction:ltr}
+.qin input{font-family:var(--fe);font-size:1.05rem;flex:1 1 14rem;min-width:0;padding:.3rem .8rem;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+.qin input:focus-visible{outline:3px solid var(--fg);outline-offset:1px}
+.qin input.right{border-color:var(--good);background:var(--good-soft)}
+.qin input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.qin button{font-family:var(--fa);font-weight:600}
+.word{display:inline-block;background:var(--hl);color:var(--hl-ink);border-radius:8px;padding:0 .5rem;font-weight:700}
+.praise{font-weight:800;color:var(--good);background:var(--good-soft);border-radius:12px;padding:.3rem .9rem;margin-top:.4rem;display:block}
+.again{font-weight:800;color:var(--bad);background:var(--bad-soft);border-radius:12px;padding:.3rem .9rem;margin-top:.4rem;display:block}
+.fb{min-height:0}
+.done{margin-top:.8rem;border-radius:14px;padding:.7rem 1rem;font-weight:800;background:var(--good-soft);color:var(--good);display:none}
+.done.show{display:block}
+@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:no-preference){.praise,.done.show{animation:pop .25s ease-out}}
+</style>
+</head>
+<body>
+
+<div class="wrap" dir="rtl" lang="ar">
+
+<header class="hero">
+  <small>الصف الأول الإعدادي · Grammar Revision</small>
+  <h1>قواعد <span class="en">Unit 3</span> و <span class="en">4</span> و <span class="en">5</span></h1>
+  <p>يوم نتكلم فيه عن الماضي <span class="en">(Past Simple)</span> ويوم نتوقع النتيجة وننصح زمايلنا <span class="en">(If &amp; Should)</span> ويوم نحكي عن أحلامنا وخططنا <span class="en">(be going to)</span>. اقرأ القاعدة، شوف المثال، وجاوب بنفسك قبل ما تضغط على الإجابة.</p>
+</header>
+
+<div class="me off" id="me"><span class="hello" id="hello"></span><span class="score" id="total">النقاط: 0 / 30</span><button type="button" id="rename">غيّر الاسم</button></div>
+
+<nav class="tabs" aria-label="الوحدات">
+  <a class="t3" href="#unit3"><span class="en">Unit 3</span><small class="en">Past Simple</small></a>
+  <a class="t4" href="#unit4"><span class="en">Unit 4</span><small class="en">If &amp; Should</small></a>
+  <a class="t5" href="#unit5"><span class="en">Unit 5</span><small class="en">Going to</small></a>
+</nav>
+
+<!-- ================= UNIT 3 ================= -->
+<section class="unit u3" id="unit3">
+  <div class="unit-head"><h2>الوحدة الثالثة</h2><span class="en">Past Simple</span></div>
+
+  <div class="card">
+    <h3>ليه نستخدم <span class="en">Past Simple</span>؟</h3>
+    <p>نستخدمه لأي حاجة <b>حصلت وخلصت</b> في الماضي. لو فيه كلمة زي <span class="en">yesterday</span> يبقى اتأكد إننا في الماضي.</p>
+    <p class="ex">I <b>played</b> football yesterday.</p>
+  </div>
+
+  <div class="card">
+    <h3>1) الإثبات: الفعل ياخد شكل الماضي</h3>
+    <p>الأفعال نوعين. شوف كل نوع بيتغير إزاي:</p>
+    <div class="grid2">
+      <div class="box">
+        <h4>أفعال منتظمة <span class="en">Regular</span></h4>
+        <p>بنزوّد في آخر الفعل:</p>
+        <p class="ex">+ d → like → like<b>d</b></p>
+        <p class="ex">+ ed → watch → watch<b>ed</b></p>
+        <p class="ex">+ ed → play → play<b>ed</b> <small>(حرف قبل الـ y متحرك)</small></p>
+        <p class="ex">y → ied → cry → cr<b>ied</b> <small>(حرف ساكن قبل الـ y)</small></p>
+      </div>
+      <div class="box">
+        <h4>أفعال شاذة <span class="en">Irregular</span></h4>
+        <p>شكل الماضي <b>بيتغير</b> ولازم نحفظه:</p>
+        <p class="ex">eat → <b>ate</b></p>
+        <p class="ex">see → <b>saw</b></p>
+        <p class="ex">run → <b>ran</b></p>
+        <p class="ex">go → <b>went</b></p>
+      </div>
+    </div>
+    <div class="say">حيلة سريعة: بص على الحرف اللي قبل الـ <span class="en">y</span>. لو متحرك (a, e, i, o, u) زوّد <span class="en">ed</span> بس. لو ساكن غيّر الـ <span class="en">y</span> إلى <span class="en">ied</span>.</div>
+  </div>
+
+  <div class="card">
+    <h3>2) النفي: <span class="en">didn't</span></h3>
+    <div class="formula"><span class="chip">Subject</span><span class="plus">+</span><span class="chip k">didn't</span><span class="plus">+</span><span class="chip">infinitive</span></div>
+    <p>بعد <span class="en">didn't</span> بنرجّع الفعل لأصله <span class="en">(infinitive)</span> لأن <span class="en">didn't</span> شالت علامة الماضي.</p>
+    <p class="ex">I cried. → I <b>didn't cry</b>.</p>
+    <p class="ex">I ate. → I <b>didn't eat</b>.</p>
+    <div class="bad"><span class="warn-title">غلط شائع</span>
+      <p class="ex"><s>I didn't ate.</s> &nbsp;<s>I didn't cried.</s></p>
+      <p>لا نكتب ماضي بعد <span class="en">didn't</span> أبدًا.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>3) السؤال: <span class="en">Did</span></h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>سؤال إجابته Yes / No</h4>
+        <div class="formula"><span class="chip k">Did</span><span class="plus">+</span><span class="chip">sub</span><span class="plus">+</span><span class="chip">inf</span><span class="plus">?</span></div>
+        <p class="ex">Did you sleep early?</p>
+        <p class="ex"><span class="ok">Yes, I did.</span> / <span class="no">No, I didn't.</span></p>
+      </div>
+      <div class="box">
+        <h4>سؤال بكلمة استفهام <span class="en">Wh-</span></h4>
+        <div class="formula"><span class="chip">Wh</span><span class="plus">+</span><span class="chip k">did</span><span class="plus">+</span><span class="chip">sub</span><span class="plus">+</span><span class="chip">inf</span></div>
+        <p class="ex">When did you sleep?</p>
+        <p class="ex">What did you eat?</p>
+      </div>
+    </div>
+    <div class="say">قاعدة ذهبية: الماضي بيظهر مرة واحدة بس. يا في <span class="en">did</span> يا في الفعل متصرّف، مش الاتنين مع بعض.</div>
+  </div>
+
+  <div class="card">
+    <h3>4) كلمات تدل على الماضي <span class="en">Key Words</span></h3>
+    <div class="grid2">
+      <div class="box"><p class="ex"><b>yesterday</b></p><p class="ex">I watched TV yesterday.</p></div>
+      <div class="box"><p class="ex"><b>2 days ago</b></p><p class="ex">My brother cleaned his room 2 days ago.</p></div>
+      <div class="box"><p class="ex"><b>last</b> week / month / night</p><p class="ex">I played football last week.</p></div>
+      <div class="box"><p class="ex"><b>in 2010</b></p><p class="ex">He was born in 2010.</p></div>
+      <div class="box"><p class="ex"><b>When I was young</b></p><p class="ex">When I was young, I was shy.</p></div>
+    </div>
+    <div class="say">انتبه: <span class="en">ago</span> بتيجي <b>بعد</b> المدة <span class="en">(2 days ago)</span>، و <span class="en">last</span> بتيجي <b>قبل</b> الزمن <span class="en">(last week)</span>. وكلمة <span class="en">every</span> معناها مضارع مش ماضي.</div>
+  </div>
+
+  <div class="card">
+    <h3>5) فعل الـ <span class="en">be</span> في الماضي: <span class="en">was / were</span></h3>
+    <p>مع <span class="en">be</span> مش بنستخدم <span class="en">did</span> خالص.</p>
+    <div class="tbl"><table>
+      <tr><th>الضمير</th><th>الفعل</th></tr>
+      <tr><td class="en">I · he · she · it</td><td class="en"><b>was</b></td></tr>
+      <tr><td class="en">you · we · they</td><td class="en"><b>were</b></td></tr>
+    </table></div>
+    <div class="grid2">
+      <div class="box">
+        <h4><span class="en">was / were + noun / adj</span></h4>
+        <p class="ex">Ali <b>was</b> sad yesterday.</p>
+        <p class="ex">We <b>were</b> happy.</p>
+      </div>
+      <div class="box">
+        <h4><span class="en">was / were + V-ing</span> (كان بيعمل)</h4>
+        <p class="ex">Ali <b>was studying</b> at 4.</p>
+        <p class="ex">They <b>were playing</b> at 5.</p>
+      </div>
+    </div>
+    <p>للسؤال بنقدّم <span class="en">was / were</span> على الفاعل، وللنفي بنزوّد <span class="en">not</span>:</p>
+    <p class="ex"><b>Were</b> you early last night? &nbsp;·&nbsp; Ali <b>wasn't</b> sick.</p>
+  </div>
+
+  <div class="card">
+    <h3>6) <span class="en">Did</span> ولا <span class="en">Was / Were</span>؟</h3>
+    <div class="grid2">
+      <div class="box"><h4><span class="en">Did + inf</span></h4><p>لما يكون فيه <b>فعل حركة أو عمل</b>:</p><p class="ex">Did you come early last night?</p></div>
+      <div class="box"><h4><span class="en">Was / Were + adj / noun</span></h4><p>لما يكون فيه <b>صفة أو اسم</b> (حالة):</p><p class="ex">Were you early last night?<br>Was Ali sick yesterday?</p></div>
+    </div>
+    <div class="say">اسأل نفسك: هل في الجملة فعل عادي (come, eat, play)؟ استخدم <span class="en">did</span>. هل بعدها صفة زي <span class="en">sick / happy</span>؟ استخدم <span class="en">was / were</span>.</div>
+  </div>
+
+  <div class="card quiz" data-unit="u3" data-label="Unit 3">
+    <div class="qhead"><h3>جرّب بنفسك <span class="en">Unit 3</span> (10 أسئلة من الملزمة)</h3><span class="qscore">0 / 10</span></div>
+    <div class="qbody"></div>
+    <div class="done"></div>
+  </div>
+</section>
+
+<!-- ================= UNIT 4 ================= -->
+<section class="unit u4" id="unit4">
+  <div class="unit-head"><h2>الوحدة الرابعة</h2><span class="en">First If &amp; Should</span></div>
+
+  <div class="card">
+    <h3>1) الشرط الأول <span class="en">1st If</span></h3>
+    <p>نستخدمه لما نتوقع إن حاجة <b>هتحصل في المستقبل</b> لو حصل شرط معين. يعني احتمال حدوثها كبير، حوالي <span class="en">98%</span>.</p>
+    <p>كلمات بتدل على التأكد والتوقع:</p>
+    <p class="ex">sure · think · likely · probably · soon · expect · predict</p>
+    <div class="formula"><span class="chip k">If</span><span class="plus">+</span><span class="chip">present simple</span><span class="plus">,</span><span class="chip k">will / won't</span><span class="plus">+</span><span class="chip">inf</span></div>
+    <p>الجملة بتتكون من نصين: نص الشرط <span class="en">(If ...)</span> ونص النتيجة <span class="en">(will ...)</span>. وبينهم فاصلة.</p>
+    <p class="ex">If you study, you <b>will succeed</b>.</p>
+    <p class="ex">If you study, you <b>won't fail</b>. <small>(won't = will not)</small></p>
+    <p class="ex">If Ali studies, he will succeed.</p>
+    <div class="say">في نص الـ <span class="en">If</span> بنستخدم المضارع العادي: مع <span class="en">he / she / it</span> بنزوّد <span class="en">s</span> <span class="en">(studies)</span>. أما <span class="en">will</span> فبعدها فعل في أصله بدون <span class="en">s</span>.</div>
+    <div class="bad"><span class="warn-title">غلط شائع</span>
+      <p class="ex"><s>If you will study, you will succeed.</s></p>
+      <p>ما نحطش <span class="en">will</span> بعد <span class="en">If</span>.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>2) النصيحة <span class="en">Should / Shouldn't</span></h3>
+    <div class="grid2">
+      <div class="box">
+        <h4>نصح بعمل حاجة</h4>
+        <div class="formula"><span class="chip k">should</span><span class="plus">+</span><span class="chip">inf</span></div>
+        <p class="ex">You <b>should eat</b> healthy food.</p>
+      </div>
+      <div class="box">
+        <h4>نصح بعدم عمل حاجة</h4>
+        <div class="formula"><span class="chip k">shouldn't</span><span class="plus">+</span><span class="chip">inf</span></div>
+        <p class="ex">You <b>shouldn't waste</b> your time.</p>
+        <p><span class="en">shouldn't = should not</span></p>
+      </div>
+    </div>
+    <p><span class="en">should</span> فعل ناقص <span class="en">(modal)</span>: شكله ثابت مع كل الضمائر وبعده الفعل في أصله.</p>
+    <div class="bad"><span class="warn-title">أخطاء شائعة</span>
+      <p class="ex"><s>should to eat</s> · <s>should eats</s> · <s>shoulds eat</s></p>
+      <p class="ex"><span class="ok">should eat ✓</span></p>
+      <p>ومتقولش <span class="en">never shouldn't</span>، لأن النفي مرة واحدة بس.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>3) جمل بتدل على النصيحة</h3>
+    <p>لما تشوف الجمل دي اعرف إن المطلوب <span class="en">should</span> أو <span class="en">shouldn't</span>:</p>
+    <p class="ex">It's important to wash your hands before meals. → You <b>should</b> wash your hands before meals.</p>
+    <p class="ex">I advise you not to waste your time. → You <b>shouldn't</b> waste your time.</p>
+  </div>
+
+  <div class="card quiz" data-unit="u4" data-label="Unit 4">
+    <div class="qhead"><h3>جرّب بنفسك <span class="en">Unit 4</span> (10 أسئلة من الملزمة)</h3><span class="qscore">0 / 10</span></div>
+    <div class="qbody"></div>
+    <div class="done"></div>
+  </div>
+</section>
+
+<!-- ================= UNIT 5 ================= -->
+<section class="unit u5" id="unit5">
+  <div class="unit-head"><h2>الوحدة الخامسة</h2><span class="en">Future Dreams · be going to</span></div>
+
+  <div class="card">
+    <h3>ليه نستخدم <span class="en">be going to</span>؟</h3>
+    <p>نستخدمها في حالتين عن المستقبل:</p>
+    <div class="grid2">
+      <div class="box"><h4>1) خطة أو نيّة قرّرناها قبل الكلام</h4>
+        <p class="ex">I <b>am going to study</b> medicine in the future.</p>
+        <p class="ex">They <b>are going to join</b> the football team.</p></div>
+      <div class="box"><h4>2) توقّع له دليل قدامنا</h4>
+        <p class="ex">There are some clouds. It <b>is going to rain</b>.</p></div>
+    </div>
+    <div class="say">كلمات تدل على الخطة: <span class="en">plan · intend · intention · decide(d) · goal</span>. لما تلاقيها في الجملة، حوّلها إلى <span class="en">be going to</span>.</div>
+  </div>
+
+  <div class="card">
+    <h3>1) الإثبات</h3>
+    <div class="formula"><span class="chip">Subject</span><span class="plus">+</span><span class="chip k">am / is / are</span><span class="plus">+</span><span class="chip k">going to</span><span class="plus">+</span><span class="chip">inf</span></div>
+    <div class="tbl"><table>
+      <tr><th>الضمير</th><th>الفعل</th><th>مثال</th></tr>
+      <tr><td class="en">I</td><td class="en"><b>am</b></td><td class="en">I am going to travel abroad.</td></tr>
+      <tr><td class="en">he · she · it</td><td class="en"><b>is</b></td><td class="en">She is going to be an engineer.</td></tr>
+      <tr><td class="en">you · we · they</td><td class="en"><b>are</b></td><td class="en">They are going to help their community.</td></tr>
+    </table></div>
+    <div class="say">بعد <span class="en">going to</span> بنكتب الفعل في أصله <span class="en">(inf)</span> من غير <span class="en">s</span> ومن غير <span class="en">ing</span>.</div>
+  </div>
+
+  <div class="card">
+    <h3>2) النفي والسؤال</h3>
+    <div class="grid2">
+      <div class="box"><h4>النفي</h4>
+        <div class="formula"><span class="chip">Sub</span><span class="plus">+</span><span class="chip k">am / is / are not</span><span class="plus">+</span><span class="chip k">going to</span><span class="plus">+</span><span class="chip">inf</span></div>
+        <p class="ex">He <b>isn't going to</b> buy a car.</p></div>
+      <div class="box"><h4>السؤال</h4>
+        <div class="formula"><span class="chip k">Am / Is / Are</span><span class="plus">+</span><span class="chip">sub</span><span class="plus">+</span><span class="chip k">going to</span><span class="plus">+</span><span class="chip">inf ?</span></div>
+        <p class="ex"><b>Are</b> you going to help your mom?</p>
+        <p class="ex"><span class="ok">Yes, I am.</span> / <span class="no">No, I'm not.</span></p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3) حوّل الجملة إلى <span class="en">be going to</span></h3>
+    <p>الملزمة بتطلب منك تحويل جمل فيها <span class="en">plan / intend / decided / goal</span>:</p>
+    <p class="ex">My plan is to study medicine. → I <b>am going to study</b> medicine.</p>
+    <p class="ex">He has decided to buy a car. → He <b>is going to buy</b> a car.</p>
+    <p class="ex">Their intention is to help their community. → They <b>are going to help</b> their community.</p>
+    <p class="ex">I think it will rain as there are some clouds. → It <b>is going to rain</b>.</p>
+    <div class="say">الخطوات: 1) حدّد صاحب الخطة (الفاعل). 2) اختار <span class="en">am / is / are</span> المناسب له. 3) اكتب <span class="en">going to</span>. 4) اكتب الفعل الأساسي في أصله.</div>
+    <div class="bad"><span class="warn-title">أخطاء شائعة</span>
+      <p class="ex"><s>He going to buy a car.</s> &nbsp; <s>He is going to buys.</s> &nbsp; <s>He is going to to buy.</s></p>
+      <p class="ex"><span class="ok">He is going to buy a car. ✓</span></p></div>
+  </div>
+
+  <div class="card quiz" data-unit="u5" data-label="Unit 5">
+    <div class="qhead"><h3>جرّب بنفسك <span class="en">Unit 5</span> (10 أسئلة من الملزمة)</h3><span class="qscore">0 / 10</span></div>
+    <div class="qbody"></div>
+    <div class="done"></div>
+  </div>
+</section>
+
+<section class="summary">
+  <h2>ملخص سريع قبل الامتحان</h2>
+  <div class="sum-grid">
+    <div><p><b class="en">Past Simple</b></p>
+      <p class="ex">+ &nbsp;V2 / ed</p><p class="ex">− &nbsp;didn't + inf</p><p class="ex">? &nbsp;Did + sub + inf ?</p><p class="ex">be: was / were</p></div>
+    <div><p><b class="en">1st If</b></p>
+      <p class="ex">If + present, will / won't + inf</p><p class="ex">لا تكتب will بعد If</p></div>
+    <div><p><b class="en">be going to</b></p>
+      <p class="ex">+ &nbsp;am / is / are + going to + inf</p><p class="ex">− &nbsp;am / is / are not + going to + inf</p><p class="ex">? &nbsp;Am / Is / Are + sub + going to + inf ?</p></div>
+    <div><p><b class="en">Should</b></p>
+      <p class="ex">should + inf</p><p class="ex">shouldn't + inf</p><p class="ex">never: should to / shoulds</p></div>
+  </div>
+</section>
+
+<footer>مبني على ملزمتي الشرح والحل المرتبطتين بفيديو مراجعة نوفمبر لقناة <span class="en">More English</span>. أسئلة التدريب مأخوذة من ملزمة <span class="en">Workshop</span>.</footer>
+</div>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" dir="rtl" lang="ar">
+  <div class="panel">
+    <h2 id="gate-t">أهلاً بيك يا بطل!</h2>
+    <p>اكتب اسمك الأول علشان نبدأ التدريب.</p>
+    <input id="name-in" type="text" maxlength="20" autocomplete="off" placeholder="اسمك هنا">
+    <button type="button" class="go" id="gate-go">يلا نبدأ</button><br>
+    <button type="button" class="skip" id="gate-skip">كمّل من غير اسم</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var DATA = {
+  u3: [
+    {t:'type', q:'Yes, she enjoyed the party yesterday.', w:'Did', a:['Did she enjoy the party yesterday?']},
+    {t:'type', q:'Every month, I met my friend in the club.', w:'last week', a:['I met my friend in the club last week.','Last week I met my friend in the club.']},
+    {t:'type', q:'They went fishing yesterday.', w:"didn't", a:["They didn't go fishing yesterday."]},
+    {t:'type', q:'Was Ali absent last week?', w:'ago', a:['Was Ali absent a week ago?','Was Ali absent one week ago?']},
+    {t:'type', q:'He came late last night.', w:"didn't", a:["He didn't come late last night."]},
+    {t:'mcq',  q:"We ___ all very happy on my brother's success yesterday.", o:['did','were','was','do'], a:'were'},
+    {t:'type', q:'Yes, they studied well yesterday.', w:'Did', a:['Did they study well yesterday?']},
+    {t:'type', q:'Hany never went to the club on Monday.', w:"didn't", a:["Hany didn't go to the club on Monday."]},
+    {t:'type', q:'My brother cleaned his room last week.', w:'ago', a:['My brother cleaned his room a week ago.','My brother cleaned his room one week ago.']},
+    {t:'type', q:'When I was young, I used to play football in the club.', w:'played', a:['When I was young, I played football in the club.']}
+  ],
+  u4: [
+    {t:'type', q:"It's important to wash your hands before meals.", w:'should', a:['You should wash your hands before meals.']},
+    {t:'type', q:'Eat healthy food to feel strong.', w:'If', a:['If you eat healthy food, you will feel strong.']},
+    {t:'mcq',  q:'You should ___ new hobbies.', o:['explores','exploring','explore','explored'], a:'explore'},
+    {t:'type', q:'You should eat less sugar to be healthy.', w:'If', a:['If you eat less sugar, you will be healthy.']},
+    {t:'mcq',  q:'You should think well before taking a ___ .', o:['decision','success','party','birthday'], a:'decision'},
+    {t:'type', q:'I advise you not to waste your time.', w:"shouldn't", a:["You shouldn't waste your time."]},
+    {t:'mcq',  q:'You should think about the ___ and negative sides of your choices.', o:['careless','responsible','positive','difficult'], a:'positive'},
+    {t:'type', q:"If it doesn't rain, we will go to the park.", w:"won't", a:["If it rains, we won't go to the park.","If it doesn't rain, we won't go to the park."]},
+    {t:'mcq',  q:'He made a good ___ to improve his language.', o:['honesty','impact','decision','problem'], a:'decision'},
+    {t:'mcq',  q:'Every decision has a ___ , so you should think carefully.', o:['impact','consequence','injury','side'], a:'consequence'}
+  ],
+  u5: [
+    {t:'type', q:'My plan is to study medicine in the future.', w:'I am...', a:['I am going to study medicine in the future.']},
+    {t:'type', q:'She has an intention to be a graphic designer.', w:'going', a:['She is going to be a graphic designer.']},
+    {t:'type', q:'They have decided to join the football team.', w:'are going', a:['They are going to join the football team.']},
+    {t:'type', q:'He has decided to buy a car.', w:'going', a:['He is going to buy a car.']},
+    {t:'type', q:'His goal is to study medicine.', w:'He is', a:['He is going to study medicine.']},
+    {t:'type', q:'Their intention is to help their community.', w:'They', a:['They are going to help their community.']},
+    {t:'type', q:'Her plan is to be an engineer.', w:'She', a:['She is going to be an engineer.']},
+    {t:'type', q:'I think it will rain as there are some clouds.', w:'It is', a:['It is going to rain.','It is going to rain as there are some clouds.']},
+    {t:'type', q:'I intend to travel abroad next week.', w:'I am', a:['I am going to travel abroad next week.']},
+    {t:'type', q:'Do you intend to help your mom with the housework?', w:'Are', a:['Are you going to help your mom with the housework?']}
+  ]
+};
+
+var name = '';
+var solved = {u3:{}, u4:{}, u5:{}};
+var PRAISE = [
+  'برافو يا {n}! شاطر، أحسنت',
+  'ممتاز يا {n}! إجابة صح',
+  'عاش يا {n}! كمّل كده',
+  'رائع يا {n}، أنت بطل الإنجليزي',
+  'تسلم إيدك يا {n}! إجابة صح 100%',
+  'جامد جدًا يا {n}، استمر',
+  'أحسنت يا {n}! مجهود جميل',
+  'ما شاء الله عليك يا {n}، ذكي'
+];
+var RETRY = [
+  'قريب جدًا يا {n}! راجع القاعدة وجرّب تاني',
+  'مش مشكلة يا {n}، حاول مرة كمان',
+  'فكّر شوية يا {n}، أنت قدّها'
+];
+var pi = 0, ri = 0;
+function who(){ return name || 'يا بطل'; }
+function msg(list, i){
+  var s = list[i % list.length];
+  return name ? s.replace('{n}', name) : s.replace(' يا {n}', '').replace('يا {n}', 'يا بطل').replace('{n}', '');
+}
+
+function norm(s){
+  s = String(s).toLowerCase().replace(/[‘’`]/g, "'");
+  s = s.replace(/[.,?!;:]/g, ' ');
+  s = s.replace(/\b(i)'m\b/g,'$1 am').replace(/\b(he|she|it)'s\b/g,'$1 is').replace(/\b(you|we|they)'re\b/g,'$1 are');
+  s = s.replace(/\bwon't\b/g,'will not').replace(/\b(\w+)n't\b/g,'$1 not');
+  return s.replace(/\s+/g,' ').trim();
+}
+
+function updateTotals(){
+  var t = 0;
+  ['u3','u4','u5'].forEach(function(u){
+    var c = Object.keys(solved[u]).length; t += c;
+    var box = document.querySelector('.quiz[data-unit="'+u+'"]');
+    box.querySelector('.qscore').textContent = c + ' / ' + DATA[u].length;
+    var done = box.querySelector('.done');
+    if(c === DATA[u].length){
+      done.textContent = 'ما شاء الله ' + (name ? 'يا ' + name : 'عليك') + '! خلّصت كل أسئلة ' + box.getAttribute('data-label') + ' صح. أنت بطل!';
+      done.classList.add('show');
+    }
+  });
+  document.getElementById('total').textContent = 'النقاط: ' + t + ' / 30';
+}
+
+function good(box, q){
+  var fb = q.querySelector('.fb');
+  fb.className = 'fb praise';
+  fb.textContent = '★ ' + msg(PRAISE, pi++);
+}
+function bad(q){
+  var fb = q.querySelector('.fb');
+  fb.className = 'fb again';
+  fb.textContent = msg(RETRY, ri++);
+}
+
+function build(u){
+  var box = document.querySelector('.quiz[data-unit="'+u+'"]');
+  var body = box.querySelector('.qbody');
+  DATA[u].forEach(function(it, i){
+    var id = 'q-' + u + '-' + i;
+    var q = document.createElement('div'); q.className = 'q';
+    var p = document.createElement('p'); p.className = 'ex';
+    p.textContent = (i+1) + ') ' + it.q + ' ';
+    if(it.w){ var w = document.createElement('span'); w.className = 'word'; w.textContent = '(' + it.w + ')'; p.appendChild(w); }
+    q.appendChild(p);
+    var fb = document.createElement('div'); fb.className = 'fb';
+    fb.setAttribute('aria-live','polite');
+
+    function mark(){ solved[u][i] = 1; updateTotals(); }
+
+    if(it.t === 'mcq'){
+      var opts = document.createElement('div'); opts.className = 'opts';
+      it.o.forEach(function(o){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o;
+        b.addEventListener('click', function(){
+          if(solved[u][i]) return;
+          if(o === it.a){ b.classList.add('right'); good(box, q); mark(); }
+          else { b.classList.add('wrong'); bad(q); }
+        });
+        opts.appendChild(b);
+      });
+      q.appendChild(opts);
+    } else {
+      var row = document.createElement('div'); row.className = 'qin';
+      var inp = document.createElement('input'); inp.type = 'text'; inp.id = id;
+      inp.setAttribute('autocomplete','off'); inp.setAttribute('autocapitalize','off'); inp.setAttribute('spellcheck','false');
+      inp.setAttribute('aria-label','اكتب الإجابة للسؤال ' + (i+1));
+      inp.placeholder = 'اكتب الجملة كاملة';
+      var chk = document.createElement('button'); chk.type = 'button'; chk.textContent = 'تحقق';
+      var sh = document.createElement('button'); sh.type = 'button'; sh.textContent = 'أظهر الإجابة';
+      row.appendChild(inp); row.appendChild(chk); row.appendChild(sh);
+      q.appendChild(row);
+      var ans = document.createElement('div'); ans.className = 'ans ex'; ans.textContent = it.a[0];
+      q.appendChild(ans);
+      function check(){
+        if(solved[u][i]) return;
+        var v = norm(inp.value);
+        if(!v) return;
+        var ok = it.a.some(function(a){ return norm(a) === v; });
+        inp.classList.remove('right','wrong');
+        if(ok){ inp.classList.add('right'); good(box, q); mark(); }
+        else { inp.classList.add('wrong'); bad(q); }
+      }
+      chk.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); check(); } });
+      sh.addEventListener('click', function(){
+        ans.classList.toggle('show');
+        sh.textContent = ans.classList.contains('show') ? 'أخفِ الإجابة' : 'أظهر الإجابة';
+      });
+    }
+    q.appendChild(fb);
+    body.appendChild(q);
+  });
+}
+['u3','u4','u5'].forEach(build);
+updateTotals();
+
+/* name gate */
+var gate = document.getElementById('gate');
+var inp = document.getElementById('name-in');
+var me = document.getElementById('me');
+function setName(n){
+  name = (n || '').trim();
+  gate.classList.add("off");
+  me.classList.remove("off");
+  document.getElementById('hello').textContent = name ? 'أهلاً يا ' + name + '، يلا نذاكر!' : 'أهلاً بيك، يلا نذاكر!';
+  updateTotals();
+}
+function openGate(){ gate.classList.remove("off"); inp.value = name; setTimeout(function(){ inp.focus(); }, 50); }
+document.getElementById('gate-go').addEventListener('click', function(){ setName(inp.value); });
+document.getElementById('gate-skip').addEventListener('click', function(){ setName(''); });
+inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); setName(inp.value); } });
+document.getElementById('rename').addEventListener('click', openGate);
+setTimeout(function(){ inp.focus(); }, 100);
+})();
+
+</script>
+
+</body>
+</html>
